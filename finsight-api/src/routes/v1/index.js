@@ -1,12 +1,13 @@
 const express = require('express');
+const { protect, adminOnly } = require('../../middlewares/auth.middleware');
 const router = express.Router();
 const asyncWrapper = require('../../utils/asyncWrapper');
-const { protect } = require('../../middlewares/auth.middleware');
 
 const authCtrl = require('../../controllers/auth.controller');
 const portfolioCtrl = require('../../controllers/portfolio.controller');
 const marketCtrl = require('../../controllers/market.controller');
 const alertsCtrl = require('../../controllers/alerts.controller');
+const adminCtrl = require('../../controllers/admin.controller');
 
 // --- Auth routes ---
 router.post('/auth/register', asyncWrapper(authCtrl.register));
@@ -29,5 +30,12 @@ router.get('/alerts', protect, asyncWrapper(alertsCtrl.getAlerts));
 router.post('/alerts', protect, asyncWrapper(alertsCtrl.createAlert));
 router.patch('/alerts/:id/toggle', protect, asyncWrapper(alertsCtrl.toggleAlert));
 router.delete('/alerts/:id', protect, asyncWrapper(alertsCtrl.deleteAlert));
+
+// --- Admin routes (protected + adminOnly)
+router.get('/admin/stats',            protect, adminOnly, asyncWrapper(adminCtrl.getStats));
+router.get('/admin/users',            protect, adminOnly, asyncWrapper(adminCtrl.getAllUsers));
+router.get('/admin/users/:id',        protect, adminOnly, asyncWrapper(adminCtrl.getUserById));
+router.patch('/admin/users/:id/role', protect, adminOnly, asyncWrapper(adminCtrl.updateUserRole));
+router.delete('/admin/users/:id',     protect, adminOnly, asyncWrapper(adminCtrl.deleteUser));
 
 module.exports = router;
