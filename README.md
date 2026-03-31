@@ -541,8 +541,8 @@ Every concept from the Airtribe AI-First Backend course is applied in the codeba
 Airtribe AI-First Backend Developer Cohort 19
 
 - Twitter/X: [@TheDevWhoShips](https://twitter.com/TheDevWhoShips)
-- GitHub: [github.com/yourusername](https://github.com/yourusername)
-- LinkedIn: [linkedin.com/in/yourprofile](https://linkedin.com/in/yourprofile)
+- GitHub: [github.com/GAVTIN](https://github.com/GAVTIN)
+- LinkedIn: [linkedin.com/in/gaurav-sinha-b9156941](https://www.linkedin.com/in/gaurav-sinha-b9156941/)
 
 ---
 
