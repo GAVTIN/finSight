@@ -13,8 +13,9 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setCredentials(state, action) {
+      console.log('user Details======================:', state);
       const { user, accessToken, refreshToken } = action.payload;
-      state.user = user;
+      state.user = user;           // user object includes role from API
       state.accessToken = accessToken;
       state.isAuthenticated = true;
       localStorage.setItem('accessToken', accessToken);
@@ -35,3 +36,5 @@ export default authSlice.reducer;
 
 export const selectCurrentUser = (state) => state.auth.user;
 export const selectIsAuthenticated = (state) => state.auth.isAuthenticated;
+export const selectIsAdmin = (state) => state.auth.user?.role === 'admin';
+console.log('Current user role in authSlice:', initialState);

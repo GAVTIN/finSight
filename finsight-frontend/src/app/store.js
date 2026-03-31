@@ -5,6 +5,7 @@ import { authApi } from '../features/auth/authApi';
 import { portfolioApi } from '../features/portfolio/portfolioApi';
 import { marketApi } from '../features/market/marketApi';
 import { alertsApi } from '../features/alerts/alertsApi';
+import { adminApi } from '../features/admin/adminApi';
 
 export const store = configureStore({
   reducer: {
@@ -13,13 +14,15 @@ export const store = configureStore({
     [portfolioApi.reducerPath]: portfolioApi.reducer,
     [marketApi.reducerPath]: marketApi.reducer,
     [alertsApi.reducerPath]: alertsApi.reducer,
+    [adminApi.reducerPath]: adminApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(
       authApi.middleware,
       portfolioApi.middleware,
       marketApi.middleware,
-      alertsApi.middleware
+      alertsApi.middleware,
+      adminApi.middleware,
     ),
 });
 

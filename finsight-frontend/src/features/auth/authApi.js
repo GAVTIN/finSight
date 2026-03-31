@@ -1,4 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
@@ -15,9 +15,15 @@ export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery,
   endpoints: (builder) => ({
-    register: builder.mutation({ query: (body) => ({ url: '/auth/register', method: 'POST', body }) }),
-    login: builder.mutation({ query: (body) => ({ url: '/auth/login', method: 'POST', body }) }),
-    getMe: builder.query({ query: () => '/auth/me' }),
+    register: builder.mutation({
+      query: (body) => ({ url: '/auth/register', method: 'POST', body }),
+    }),
+    login: builder.mutation({
+      query: (body) => ({ url: '/auth/login', method: 'POST', body }),
+    }),
+    getMe: builder.query({
+      query: () => '/auth/me',
+    }),
   }),
 });
 

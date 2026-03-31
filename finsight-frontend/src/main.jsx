@@ -5,7 +5,11 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 import store from './app/store';
-import { ProtectedRoute, PublicRoute } from './components/layout/ProtectedRoute';
+import {
+  ProtectedRoute,
+  PublicRoute,
+  AdminRoute,
+} from './components/layout/ProtectedRoute';
 import DashboardLayout from './components/layout/DashboardLayout';
 
 import Landing from './pages/Landing';
@@ -15,6 +19,8 @@ import Portfolio from './pages/Portfolio';
 import Market from './pages/Market';
 import Alerts from './pages/Alerts';
 import Settings from './pages/Settings';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminUserDetail from './pages/AdminUserDetail';
 
 import './index.css';
 
@@ -26,13 +32,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           {/* Public */}
           <Route path="/" element={<Landing />} />
 
-          {/* Auth (redirect if already logged in) */}
+          {/* Auth */}
           <Route element={<PublicRoute />}>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
           </Route>
 
-          {/* Protected — all wrapped in sidebar layout */}
+          {/* Regular user protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
@@ -43,7 +49,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             </Route>
           </Route>
 
-          {/* Fallback */}
+          {/* Admin-only routes */}
+          <Route element={<AdminRoute />}>
+            <Route element={<DashboardLayout />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/users" element={<AdminDashboard />} />
+              <Route path="/admin/users/:userId" element={<AdminUserDetail />} />
+            </Route>
+          </Route>
+
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

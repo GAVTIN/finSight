@@ -28,7 +28,7 @@ const registerUser = async ({ name, email, password }) => {
 
   const { accessToken, refreshToken } = generateTokens(user._id);
   return {
-    user: { id: user._id, name: user.name, email: user.email },
+    user: { id: user._id, name: user.name, email: user.email, role: user.role },
     accessToken,
     refreshToken,
   };
@@ -51,7 +51,7 @@ const loginUser = async ({ email, password }) => {
 
   const { accessToken, refreshToken } = generateTokens(user._id);
   return {
-    user: { id: user._id, name: user.name, email: user.email },
+    user: { id: user._id, name: user.name, email: user.email, role: user.role },
     accessToken,
     refreshToken,
   };
