@@ -1,0 +1,12 @@
+{
+  "name": "finsight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FinSight — Financial Health & Alert Aggregator (Full Stack Monorepo)",
+  "scripts": {
+    "dev:api": "cd finsight-api && npm run dev",
+    "dev:web": "cd finsight-frontend && npm run dev",
+    "install:all": "cd finsight-api && npm install && cd ../finsight-frontend && npm install",
+    "build:web": "cd finsight-frontend && npm run build"
+  }
+}
